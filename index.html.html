@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="吃雞集點卡">
+<meta name="theme-color" content="#F4B63C">
+<title>吃雞集點卡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Chiron+GoRound+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful farmyard, a silly private gift
+   IDEA a hen-house card where every stamp hatches an egg
+   PICTURE a plump hen over a field of tiny chickens, 20 eggs that crack open into chicks
+   COLOUR yolk yellow field, cream ground, comb red accent, brown ink; night = dark barn
+   TYPE Huninn display, Chiron GoRound TC body, both rounded; LAYOUT one phone column */
+:root{color-scheme:light dark;--bg:light-dark(#FFF7E2,#1F1709);--card:light-dark(#FFFFFF,#2E2311);--ink:light-dark(#4A2E12,#FBEBCB);--soft:light-dark(#7C5A34,#CDB48A);--yolk:#F4B63C;--comb:light-dark(#D9412B,#F2654E);--pale:light-dark(#FFEFC4,#45351A);--line:light-dark(#EED9A8,#5A4624)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg opacity='.13'%3E%3Ccircle cx='24' cy='30' r='9' fill='%23F4B63C'/%3E%3Ccircle cx='24' cy='19' r='6' fill='%23F4B63C'/%3E%3Cpath d='M29 19l5 1.5-5 1.5z' fill='%23E07A1F'/%3E%3Cpath d='M22 13l2-4 2 4z' fill='%23D9412B'/%3E%3Ccircle cx='72' cy='76' r='9' fill='%23F4B63C'/%3E%3Ccircle cx='72' cy='65' r='6' fill='%23F4B63C'/%3E%3Cpath d='M67 65l-5 1.5 5 1.5z' fill='%23E07A1F'/%3E%3Cpath d='M70 59l2-4 2 4z' fill='%23D9412B'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font:16px/1.55 'Chiron GoRound TC','Huninn',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:460px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px 48px}
+h1,h2{font-family:'Huninn','Chiron GoRound TC',sans-serif}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--comb);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chick" viewBox="0 0 40 40">
+    <circle cx="20" cy="23" r="11" fill="#FFD23F"/>
+    <circle cx="20" cy="13" r="8" fill="#FFD23F"/>
+    <path d="M18 5.5l2-3.5 2 3.5z" fill="#D9412B"/>
+    <circle cx="17" cy="12" r="1.3" fill="#3A2410"/><circle cx="23" cy="12" r="1.3" fill="#3A2410"/>
+    <path d="M18 15h4l-2 2.6z" fill="#E07A1F"/>
+    <ellipse cx="11.5" cy="23" rx="3" ry="5" fill="#F4B63C" transform="rotate(20 11.5 23)"/>
+    <path d="M6 27l4.5 3 4-3.5 4 3.5 4-3.5 4 3.5 4-3.5 3.5 3L34 38H8z" fill="#FFFDF5" stroke="#E7D3A8" stroke-width=".8"/>
+  </symbol>
+</svg>
+<div class="wrap">
+
+<style>
+.hero{background:var(--yolk);color:#3A2410;border-radius:28px;padding:20px 18px 18px;position:relative;overflow:hidden;box-shadow:0 14px 34px -14px rgba(150,90,10,.55)}
+.hen{position:absolute;right:-6px;top:-4px;width:150px;height:150px}
+.top{font-size:13px;font-weight:700;position:relative}
+.hero h1{margin:16px 0 2px;font-weight:900;font-size:40px;line-height:1.05;position:relative;max-width:60%}
+.to{margin:0;font-size:15px;position:relative;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:22px;background:rgba(255,253,245,.45);padding:12px;border-radius:20px;position:relative}
+.egg{aspect-ratio:4/5;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:#FFFDF5;border:2px dashed #D9A84A;display:grid;place-items:center;font-family:'Huninn','Chiron GoRound TC',sans-serif;font-weight:600;font-size:15px;color:#A97A2C}
+.egg.gift{border:2px solid var(--comb);color:var(--comb)}
+.egg.on{border:2px solid #FFFDF5;background:#FFF2C9;overflow:hidden}
+.egg svg{width:100%;height:100%}
+.egg.new svg{animation:hatch .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes hatch{0%{transform:translateY(40%) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.count{display:flex;align-items:baseline;justify-content:space-between;margin-top:14px;position:relative;font-size:14px;font-weight:500}
+.count b{font-family:'Huninn','Chiron GoRound TC',sans-serif;font-size:30px;font-weight:900}
+</style>
+<section class="hero" aria-label="集點卡">
+  <svg class="hen" viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M44 92c-18-6-30-26-24-40 10 6 18 6 26 14-2-14 2-26 12-32 4 14 6 26 4 40z" fill="#FFFDF5" stroke="#E4CC98" stroke-width="2"/>
+    <ellipse cx="100" cy="122" rx="62" ry="50" fill="#FFFDF5"/>
+    <path d="M42 130c10 30 40 44 70 42 30-2 50-20 50-48-20 36-90 40-120 6z" fill="#F1E3C2"/>
+    <ellipse cx="94" cy="124" rx="32" ry="20" fill="#F6ECD4" transform="rotate(-12 94 124)"/>
+    <circle cx="146" cy="72" r="28" fill="#FFFDF5"/>
+    <path d="M128 48c0-12 10-14 12-6 2-12 14-12 14-2 4-8 14-4 10 6z" fill="#D9412B"/>
+    <path d="M170 74l18 6-18 6z" fill="#E07A1F"/>
+    <path d="M166 88c4 10 2 18-4 18s-6-10 0-18z" fill="#D9412B"/>
+    <circle cx="154" cy="68" r="4.5" fill="#3A2410"/><circle cx="155.5" cy="66.5" r="1.4" fill="#fff"/>
+    <ellipse cx="138" cy="84" rx="7" ry="4" fill="#F7A9A0" opacity=".8"/>
+    <path d="M86 168v18m-8 0h16M112 168v18m-8 0h16" stroke="#E07A1F" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <div class="top" id="round">第 1 張</div>
+  <h1>吃雞<br>集點卡</h1>
+  <p class="to" id="to">To. 廷洲實實</p>
+  <div class="grid" id="grid"></div>
+  <div class="count"><span id="next">再孵 20 隻就能兌換</span><span><b id="n">0</b> ／ 20 隻</span></div>
+</section>
+
+<style>
+.act{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:16px}
+.primary{background:var(--comb);color:#fff;font-weight:700;font-size:17px;padding:14px}
+.ghost{background:var(--pale);color:var(--ink);padding:0 16px;font-size:15px}
+.status{font-size:13px;color:var(--soft);text-align:center;margin:10px 0 0}
+.done{display:none;margin-top:16px;background:var(--pale);border-radius:20px;padding:18px;text-align:center}
+.done h2{margin:0 0 4px;font-size:22px}
+.done p{margin:0 0 12px;color:var(--soft)}
+</style>
+<div class="act" id="act">
+  <button class="primary" id="stampBtn" type="button">孵一顆蛋</button>
+  <button class="ghost" id="undoBtn" type="button">撤回</button>
+</div>
+<div class="done" id="done">
+  <h2>20 隻小雞全孵出來了！</h2>
+  <p>雞舍滿了，記得兌換最後的大獎。</p>
+  <button class="primary" id="newBtn" type="button" style="width:100%">開一張新的卡</button>
+</div>
+<p class="status" id="status"></p>
+
+<style>
+.box{background:var(--card);border-radius:22px;padding:18px;margin-top:18px;box-shadow:0 8px 24px -16px rgba(120,80,20,.35)}
+.box h2{margin:0 0 10px;font-size:20px}
+.rw{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rw:first-of-type{border-top:0}
+.pt{font-family:'Huninn','Chiron GoRound TC',sans-serif;font-weight:900;color:var(--comb);white-space:nowrap}
+.tag{font-size:13px;color:var(--soft);white-space:nowrap}
+.redeem{background:var(--comb);color:#fff;padding:0 14px;font-size:14px;font-weight:700}
+.rw.used .txt{text-decoration:line-through;color:var(--soft)}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.log li:first-child{border-top:0}
+.log time{color:var(--soft);font-size:13px;white-space:nowrap;padding-top:2px}
+.empty{color:var(--soft);font-size:15px;margin:0}
+</style>
+<section class="box">
+  <h2>集滿兌換</h2>
+  <div id="rewards"></div>
+</section>
+<section class="box">
+  <h2>孵蛋紀錄</h2>
+  <ul class="log" id="log"></ul>
+</section>
+
+<style>
+details.box summary{font-family:'Huninn','Chiron GoRound TC',sans-serif;font-weight:600;font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.f{display:grid;gap:6px;margin-top:12px}
+.f label{font-size:14px;color:var(--soft)}
+input{font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+</style>
+<details class="box" id="settings">
+  <summary>卡片設定</summary>
+  <div class="f"><label for="sHer">她的稱呼</label><input id="sHer" maxlength="20"></div>
+  <div class="f"><label for="sMe">你的名字</label><input id="sMe" maxlength="20"></div>
+  <div class="f"><label for="r20">集滿 20 隻的獎勵</label><input id="r20" maxlength="40"></div>
+  <button class="primary" id="saveSet" type="button" style="width:100%;margin-top:14px">儲存設定</button>
+</details>
+
+<p class="status" id="from" style="margin-top:22px">From. 虹廷</p>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgba(40,25,5,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:100%;max-width:460px;border-radius:24px 24px 0 0;padding:22px 18px max(22px,env(safe-area-inset-bottom))}
+.panel h2{margin:0 0 4px;font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{background:var(--pale);color:var(--ink);padding:0 12px;font-size:14px;min-height:38px}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="panel">
+    <h2 id="shT">孵一隻小雞</h2>
+    <p class="empty">這隻小雞是為了什麼孵出來的？</p>
+    <div class="chips" id="chips"></div>
+    <input id="note" maxlength="40" placeholder="寫一句原因" aria-label="孵蛋原因">
+    <div class="act"><button class="primary" id="okBtn" type="button">孵出來</button><button class="ghost" id="cancelBtn" type="button">取消</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="pinSheet" role="dialog" aria-modal="true" aria-labelledby="pinT">
+  <div class="panel">
+    <h2 id="pinT">輸入蓋章密碼</h2>
+    <p class="empty" id="pinD"></p>
+    <input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="密碼" style="margin-top:12px;letter-spacing:10px;text-align:center;font-size:24px">
+    <p class="empty" id="pinErr" style="color:var(--comb);min-height:24px;margin-top:6px"></p>
+    <div class="act"><button class="primary" id="pinOk" type="button">確定</button><button class="ghost" id="pinCancel" type="button">取消</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CHICK='<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#chick"/></svg>';
+const DEF={her:'廷洲實實',me:'虹廷',round:1,stamps:[],used:[],rewards:{20:''}};
+const CHIPS=['一起吃炸雞','陪我打遊戲','今天超可愛','早睡沒熬夜','主動撒嬌','乖乖吃飯'];
+const KS=[20];
+let S=JSON.parse(JSON.stringify(DEF)),canWrite=true,lastLen=-1,busy=false;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()};
+function norm(d){d=d||{};const o=JSON.parse(JSON.stringify(DEF));
+  if(typeof d.her==='string')o.her=d.her; if(typeof d.me==='string')o.me=d.me;
+  if(Number.isFinite(d.round))o.round=d.round;
+  if(Array.isArray(d.stamps))o.stamps=d.stamps.filter(x=>x&&Number.isFinite(x.t)).slice(0,20).map(x=>({t:x.t,note:String(x.note||'').slice(0,40)}));
+  if(Array.isArray(d.used))o.used=d.used.filter(n=>KS.includes(n));
+  if(d.rewards&&typeof d.rewards==='object')for(const k of KS)if(typeof d.rewards[k]==='string')o.rewards[k]=d.rewards[k];
+  return o}
+function render(){
+  const n=S.stamps.length;
+  $('to').textContent='To. '+S.her; $('from').textContent='From. '+S.me;
+  $('round').textContent='第 '+S.round+' 張'; $('n').textContent=n;
+  const goal=KS.find(g=>g>n);
+  $('next').textContent=goal?'再孵 '+(goal-n)+' 隻就能兌換':'可以兌換了';
+  let g='';for(let i=0;i<20;i++){const on=i<n,gift=i===19;
+    g+='<div class="egg'+(on?' on':'')+(gift&&!on?' gift':'')+(on&&i===n-1&&lastLen>=0&&n>lastLen?' new':'')+'" aria-label="第'+(i+1)+'顆蛋'+(on?' 已孵化':'')+'">'+(on?CHICK:(i+1))+'</div>'}
+  $('grid').innerHTML=g; lastLen=n;
+  $('rewards').innerHTML=KS.map(k=>{const used=S.used.includes(k),ok=n>=k,r=S.rewards[k];
+    const right=used?'<span class="tag">已兌換</span>':ok?(canWrite?'<button class="redeem" type="button" data-k="'+k+'">兌換</button>':'<span class="tag" style="color:var(--comb);font-weight:700">可兌換</span>'):'<span class="tag">差 '+(k-n)+' 隻</span>';
+    return '<div class="rw'+(used?' used':'')+'"><span class="pt">'+k+' 隻</span><span class="txt"'+(r?'':' style="color:var(--soft)"')+'>'+(r?esc(r):'神秘禮物')+'</span>'+right+'</div>'}).join('');
+  $('log').innerHTML=n?S.stamps.slice().reverse().map((s,i)=>'<li><time>'+md(s.t)+'・'+(n-i)+'</time><span>'+esc(s.note||'又孵一隻')+'</span></li>').join(''):'<li style="display:block"><p class="empty">雞舍還空空的，第一顆蛋等你來孵。</p></li>';
+  $('act').style.display=n>=20||!canWrite?'none':'grid';
+  $('done').style.display=n>=20&&canWrite?'block':'none';
+  $('settings').style.display=canWrite?'':'none';
+  $('undoBtn').disabled=!n; $('undoBtn').style.opacity=n?1:.5;
+}
+function fillSet(){$('sHer').value=S.her;$('sMe').value=S.me;for(const k of KS)$('r'+k).value=S.rewards[k]}
+function save(next){
+  S=norm(next); render();
+  try{localStorage.setItem('chickenCard',JSON.stringify(S))}catch(e){$('status').textContent='這個瀏覽器存不了資料，關掉 Safari 的無痕模式再打開'}
+}
+let unlockedUntil=0,pending=null;
+const pinSet=()=>{try{return localStorage.getItem('chickenPin')}catch(e){return null}};
+function guard(fn){
+  if(Date.now()<unlockedUntil)return fn();
+  pending=fn; const has=pinSet();
+  $('pinT').textContent=has?'輸入蓋章密碼':'設定蓋章密碼';
+  $('pinD').textContent=has?'只有發卡的人知道密碼喔':'第一次使用，設定一組 4 位數密碼，之後孵蛋都要輸入';
+  $('pin').value=''; $('pinErr').textContent=''; $('pinSheet').classList.add('open'); setTimeout(()=>$('pin').focus(),50);
+}
+const closePin=()=>{$('pinSheet').classList.remove('open');pending=null};
+$('pinOk').onclick=()=>{const v=$('pin').value.trim(),has=pinSet();
+  if(!/^\d{4}$/.test(v)){$('pinErr').textContent='請輸入 4 位數字';return}
+  if(!has){try{localStorage.setItem('chickenPin',v)}catch(e){}}
+  else if(v!==has){$('pinErr').textContent='密碼不對';$('pin').value='';return}
+  unlockedUntil=Date.now()+120000; const f=pending; closePin(); if(f)f();
+};
+$('pinCancel').onclick=closePin;
+$('pinSheet').addEventListener('click',e=>{if(e.target.id==='pinSheet')closePin()});
+$('pinSheet').addEventListener('keydown',e=>{if(e.key==='Escape')closePin();if(e.key==='Enter')$('pinOk').click()});
+$('chips').innerHTML=CHIPS.map(c=>'<button class="chip" type="button">'+c+'</button>').join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)$('note').value=b.textContent});
+const open=()=>{$('note').value='';$('sheet').classList.add('open');setTimeout(()=>$('note').focus(),50)};
+const close=()=>$('sheet').classList.remove('open');
+$('stampBtn').onclick=()=>guard(open); $('cancelBtn').onclick=close;
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
+$('sheet').addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter')$('okBtn').click()});
+$('okBtn').onclick=()=>{if(S.stamps.length>=20)return close();const s=S.stamps.concat({t:Date.now(),note:$('note').value.trim().slice(0,40)});close();save({...S,stamps:s})};
+$('undoBtn').onclick=()=>{if(!S.stamps.length)return;guard(()=>{const s=S.stamps.slice(0,-1);save({...S,stamps:s,used:S.used.filter(k=>k<=s.length)})})};
+$('rewards').addEventListener('click',e=>{const b=e.target.closest('.redeem');if(b)save({...S,used:S.used.concat(+b.dataset.k)})});
+$('newBtn').onclick=()=>guard(()=>save({...S,round:S.round+1,stamps:[],used:[]}));
+$('saveSet').onclick=()=>guard(()=>{const r={};for(const k of KS)r[k]=$('r'+k).value.trim();save({...S,her:$('sHer').value.trim()||DEF.her,me:$('sMe').value.trim()||DEF.me,rewards:r});$('settings').open=false});
+$('settings').addEventListener('toggle',()=>{if($('settings').open)fillSet()});
+try{const l=localStorage.getItem('chickenCard');if(l)S=norm(JSON.parse(l))}catch(e){}
+render();
+}
+</script>
+</body>
+</html>
